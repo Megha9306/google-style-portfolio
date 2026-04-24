@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Megha Pareek</title>
+<meta property="og:title" content="Megha Pareek — AI Product Builder & Data Science Student">
+<meta property="og:description" content="1st-year DS&AI student at Masters' Union + IIT Guwahati. CPO-track intern at Grapes Worldwide. Co-Founded Dandelion chatbot used by 50+ students. Applied AI Winner.">
+<meta property="og:image" content="megha (2).jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Megha Pareek — AI Product Builder">
+<meta name="twitter:description" content="Shipping AI products to production in 1st year of college. CPO Track Intern · Co-Founder · Applied AI Challenge Winner.">
+<meta name="twitter:image" content="megha (2).jpg">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Roboto', Arial, sans-serif; background: #fff; color: #202124; overflow-x: hidden; }
+
+#scene-home { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 80px; background: #fff; transition: opacity 0.55s ease, transform 0.55s ease; }
+#scene-home.exit { opacity: 0; transform: translateY(-28px); pointer-events: none; }
+
+.g-logo { display: flex; line-height: 1; font-size: 92px; font-weight: 700; letter-spacing: -2px; margin-bottom: 30px; user-select: none; }
+.g-logo .l1{color:#4285f4}.g-logo .l2{color:#ea4335}.g-logo .l3{color:#fbbc05}
+.g-logo .l4{color:#4285f4}.g-logo .l5{color:#34a853}.g-logo .l6{color:#ea4335}
+
+.home-bar { width: 548px; display: flex; align-items: center; border: 1px solid #dfe1e5; border-radius: 24px; padding: 12px 20px; gap: 12px; box-shadow: 0 1px 6px rgba(32,33,36,.28); background: #fff; margin-bottom: 22px; }
+#homeInput { flex: 1; border: none; outline: none; font-size: 16px; font-family: inherit; color: #202124; background: transparent; }
+.bar-icon { color: #9aa0a6; flex-shrink: 0; }
+.home-btns { display: flex; gap: 12px; }
+.home-btn { background: #f8f9fa; border: 1px solid #f8f9fa; border-radius: 4px; padding: 9px 16px; font-size: 14px; color: #3c4043; cursor: pointer; font-family: inherit; }
+.home-btn:hover { border-color: #dadce0; }
+.home-footer { position: fixed; bottom: 0; left: 0; right: 0; padding: 14px 28px; display: flex; justify-content: space-between; font-size: 13px; color: #70757a; border-top: 1px solid #ebebeb; }
+.home-footer a { color: #70757a; text-decoration: none; }
+.home-footer-group { display: flex; gap: 22px; }
+
+#scene-results { opacity: 0; pointer-events: none; transition: opacity 0.55s ease; min-height: 100vh; }
+#scene-results.active { opacity: 1; pointer-events: all; }
+
+.r-nav { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e0e0e0; padding: 12px 24px 0; z-index: 50; }
+.r-nav-top { display: flex; align-items: center; gap: 18px; margin-bottom: 6px; }
+.r-logo { font-size: 26px; font-weight: 700; letter-spacing: -.5px; user-select: none; flex-shrink: 0; cursor: pointer; }
+.r-logo .l1{color:#4285f4}.r-logo .l2{color:#ea4335}.r-logo .l3{color:#fbbc05}
+.r-logo .l4{color:#4285f4}.r-logo .l5{color:#34a853}.r-logo .l6{color:#ea4335}
+
+.r-search-bar { flex: 1; max-width: 640px; display: flex; align-items: center; border: 1px solid #dfe1e5; border-radius: 24px; padding: 10px 16px 10px 18px; gap: 10px; box-shadow: 0 1px 6px rgba(32,33,36,.28); background: #fff; }
+.r-query { flex: 1; font-size: 16px; color: #202124; }
+.r-search-icon { color: #4285f4; flex-shrink: 0; }
+.r-nav-right { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.r-avatar { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.r-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+.r-tabs { display: flex; margin-left: 74px; overflow-x: auto; }
+.r-tab { display: flex; align-items: center; gap: 6px; padding: 8px 14px; font-size: 13px; color: #70757a; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: color .15s; user-select: none; }
+.r-tab:hover { color: #202124; }
+.r-tab.active { color: #1a73e8; border-bottom-color: #1a73e8; }
+.r-tab svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+.r-content { max-width: 1200px; margin: 0 auto; padding: 20px 24px 80px; display: flex; gap: 40px; }
+.r-left { flex: 1; max-width: 652px; }
+.r-right { width: 300px; flex-shrink: 0; }
+.r-stats { font-size: 13px; color: #70757a; margin-bottom: 20px; padding-top: 4px; }
+
+.pane { display: none; }
+.pane.active { display: block; }
+
+.result { margin-bottom: 24px; }
+.result-url-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.result-fav { width: 18px; height: 18px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #fff; font-weight: 700; flex-shrink: 0; }
+.result-domain { font-size: 14px; color: #202124; font-weight: 500; }
+.result-bc { font-size: 12px; color: #5f6368; }
+.result-title { font-size: 19px; color: #1a0dab; line-height: 1.25; margin-bottom: 6px; font-weight: 400; }
+.result-title a { color: #1a0dab; text-decoration: none; }
+.result-title:hover, .result-title a:hover { text-decoration: underline; }
+.result-snip { font-size: 14px; color: #4d5156; line-height: 1.58; }
+.result-date { color: #70757a; }
+
+/* RAC bullets */
+.rac-list { list-style: none; margin: 6px 0 0 0; padding: 0; }
+.rac-item { display: flex; gap: 8px; margin-bottom: 7px; font-size: 13.5px; line-height: 1.55; color: #4d5156; }
+.rac-item::before { content: "▸"; color: #1a73e8; flex-shrink: 0; font-size: 11px; margin-top: 3px; }
+.rac-result { font-weight: 600; color: #202124; }
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.tag { font-size: 11px; padding: 3px 9px; border-radius: 12px; font-weight: 500; }
+.tag-blue { background: #e8f0fe; color: #1a73e8; }
+.tag-green { background: #e6f4ea; color: #137333; }
+.tag-orange { background: #fef3e2; color: #b06000; }
+.tag-purple { background: #f3e8fd; color: #6200ee; }
+.tag-red { background: #fce8e6; color: #c5221f; }
+
+.skills-section { margin-bottom: 24px; }
+.skills-section h3 { font-size: 13px; font-weight: 600; color: #5f6368; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 10px; }
+.skills-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-chip { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 6px 12px; font-size: 13px; color: #202124; display: flex; align-items: center; gap: 6px; }
+.skill-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+.achievement { display: flex; align-items: center; gap: 12px; background: linear-gradient(135deg,#fff8e1,#fff3e0); border: 1px solid #ffcc02; border-radius: 10px; padding: 14px 16px; margin-bottom: 20px; }
+.achievement-icon { font-size: 22px; flex-shrink: 0; }
+.achievement-text strong { display: block; font-size: 14px; color: #202124; margin-bottom: 2px; }
+.achievement-text span { font-size: 12px; color: #5f6368; }
+
+.info-box { border: 1px solid #dadce0; border-radius: 10px; overflow: hidden; margin-top: 16px; }
+.info-box-head { font-size: 14px; font-weight: 500; color: #202124; padding: 12px 16px 8px; border-bottom: 1px solid #ebebeb; }
+.info-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 16px; border-top: 1px solid #f0f0f0; }
+.info-icon { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; }
+.info-main strong { display: block; font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+.info-main span { font-size: 12px; color: #5f6368; line-height: 1.5; }
+
+.kp { border: 1px solid #dadce0; border-radius: 10px; padding: 20px; background: #fff; position: sticky; top: 80px; }
+.kp-avatar { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; margin-bottom: 12px; }
+.kp-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.kp-name { font-size: 22px; font-weight: 400; margin-bottom: 3px; }
+.kp-sub { font-size: 13px; color: #70757a; margin-bottom: 14px; line-height: 1.5; }
+.kp-divider { height: 1px; background: #e0e0e0; margin: 12px 0; }
+.kp-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; }
+.kp-lbl { font-size: 12px; color: #70757a; width: 80px; flex-shrink: 0; }
+.kp-val { font-size: 13px; color: #202124; font-weight: 500; line-height: 1.4; }
+.kp-link { color: #1a73e8; text-decoration: none; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
+.kp-link:hover { text-decoration: underline; }
+.kp-badge { display: inline-flex; align-items: center; gap: 5px; background: linear-gradient(135deg,#1a73e8,#34a853); color: white; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 12px; margin-top: 4px; }
+
+.contact-grid { display: flex; flex-direction: column; gap: 10px; }
+.contact-card { display: flex; align-items: center; gap: 14px; border: 1px solid #e0e0e0; border-radius: 10px; padding: 14px 16px; text-decoration: none; color: #202124; transition: border-color .15s, box-shadow .15s; }
+.contact-card:hover { border-color: #4285f4; box-shadow: 0 2px 8px rgba(66,133,244,.15); }
+.contact-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.contact-label { font-size: 14px; font-weight: 500; }
+.contact-val { font-size: 12px; color: #5f6368; margin-top: 1px; }
+
+@media (max-width: 860px) { .r-right { display: none; } }
+@media (max-width: 600px) { .home-bar { width: 92vw; } .g-logo { font-size: 64px; } }
+
+.r-icon-btn { width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #5f6368; transition: background .15s; text-decoration: none; flex-shrink: 0; }
+.r-icon-btn:hover { background: #f1f3f4; }
+
+/* Dark mode */
+body.dark { background: #202124; color: #e8eaed; }
+body.dark #scene-home { background: #202124; }
+body.dark #scene-results { background: #202124; }
+body.dark .home-bar { background: #303134; border-color: #5f6368; box-shadow: 0 1px 6px rgba(0,0,0,.5); }
+body.dark #homeInput { color: #e8eaed; }
+body.dark .bar-icon { color: #bdc1c6; }
+body.dark .home-btn { background: #303134; border-color: #303134; color: #e8eaed; }
+body.dark .home-btn:hover { border-color: #5f6368; }
+body.dark .home-footer { border-color: #3c4043; }
+body.dark .home-footer, body.dark .home-footer a { color: #bdc1c6; }
+body.dark .r-nav { background: #202124; border-color: #3c4043; }
+body.dark .r-search-bar { background: #303134; border-color: #5f6368; box-shadow: 0 1px 6px rgba(0,0,0,.4); }
+body.dark .r-query { color: #e8eaed; }
+body.dark .r-search-icon { color: #8ab4f8; }
+body.dark .r-tab { color: #bdc1c6; }
+body.dark .r-tab:hover { color: #e8eaed; }
+body.dark .r-tab.active { color: #8ab4f8; border-bottom-color: #8ab4f8; }
+body.dark .r-icon-btn { color: #bdc1c6; }
+body.dark .r-icon-btn:hover { background: #303134; }
+body.dark .r-stats { color: #bdc1c6; }
+body.dark .result-domain { color: #e8eaed; }
+body.dark .result-bc { color: #9aa0a6; }
+body.dark .result-title { color: #8ab4f8 !important; }
+body.dark .result-title a { color: #8ab4f8; }
+body.dark .result-snip { color: #bdc1c6; }
+body.dark .result-date { color: #9aa0a6; }
+body.dark .rac-item { color: #bdc1c6; }
+body.dark .rac-item::before { color: #8ab4f8; }
+body.dark .rac-result { color: #e8eaed; }
+body.dark .tag-blue { background: #1a2b4a; color: #8ab4f8; }
+body.dark .tag-green { background: #0d2b1d; color: #81c995; }
+body.dark .tag-orange { background: #2b1e0d; color: #ffa733; }
+body.dark .tag-purple { background: #1e1033; color: #c58af9; }
+body.dark .tag-red { background: #2b0d0d; color: #f28b82; }
+body.dark .skills-section h3 { color: #9aa0a6; }
+body.dark .skill-chip { background: #303134; border-color: #5f6368; color: #e8eaed; }
+body.dark .achievement { background: linear-gradient(135deg,#2b2310,#2b1e0d); border-color: #c08000; }
+body.dark .achievement-text strong { color: #e8eaed; }
+body.dark .achievement-text span { color: #bdc1c6; }
+body.dark .info-box { border-color: #3c4043; }
+body.dark .info-box-head { color: #e8eaed; border-color: #3c4043; background: #303134; }
+body.dark .info-row { border-color: #3c4043; }
+body.dark .info-main strong { color: #e8eaed; }
+body.dark .info-main span { color: #9aa0a6; }
+body.dark .kp { background: #303134; border-color: #3c4043; }
+body.dark .kp-name { color: #e8eaed; }
+body.dark .kp-sub { color: #bdc1c6; }
+body.dark .kp-divider { background: #3c4043; }
+body.dark .kp-lbl { color: #9aa0a6; }
+body.dark .kp-val { color: #e8eaed; }
+body.dark .kp-link { color: #8ab4f8; }
+body.dark .contact-card { background: #303134; border-color: #3c4043; color: #e8eaed; }
+body.dark .contact-card:hover { border-color: #8ab4f8; box-shadow: 0 2px 8px rgba(138,180,248,.15); }
+body.dark .contact-label { color: #e8eaed; }
+body.dark .contact-val { color: #9aa0a6; }
+</style>
+</head>
+<body>
+
+<div id="scene-home">
+  <div class="g-logo"><span class="l1">G</span><span class="l2">o</span><span class="l3">o</span><span class="l4">g</span><span class="l5">l</span><span class="l6">e</span></div>
+  <div class="home-bar">
+    <svg class="bar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input id="homeInput" type="text" autocomplete="off" spellcheck="false"/>
+    <svg class="bar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+  </div>
+  <div class="home-btns">
+    <button class="home-btn" onclick="startDemo()">Search Megha</button>
+    <button class="home-btn">I'm Feeling Lucky</button>
+  </div>
+  <div class="home-footer">
+    <div class="home-footer-group"><a href="#">Masters' Union</a><a href="#">IIT Guwahati</a></div>
+    <div class="home-footer-group">
+      <a href="https://www.linkedin.com/in/megha-pareek-604282327/" target="_blank">LinkedIn</a>
+      <a href="https://github.com/Megha9306" target="_blank">GitHub</a>
+      <a href="https://luna-chi-ivory.vercel.app/" target="_blank">LUNAA</a>
+    </div>
+  </div>
+</div>
+
+<div id="scene-results">
+  <nav class="r-nav">
+    <div class="r-nav-top">
+      <div class="r-logo" onclick="resetHome()"><span class="l1">G</span><span class="l2">o</span><span class="l3">o</span><span class="l4">g</span><span class="l5">l</span><span class="l6">e</span></div>
+      <div class="r-search-bar">
+        <svg class="r-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span class="r-query">Megha Pareek</span>
+      </div>
+      <div class="r-nav-right">
+        <a class="r-icon-btn" href="MeghaPareek.pdf" download title="Download Resume">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
+        <button class="r-icon-btn" id="darkToggle" onclick="toggleDark()" title="Toggle dark mode">
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <div class="r-avatar"><img src="megha (2).jpg" alt="Megha Pareek"></div>
+      </div>
+    </div>
+    <div class="r-tabs">
+      <div class="r-tab active" onclick="showTab('about',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>About
+      </div>
+      <div class="r-tab" onclick="showTab('experience',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>Experience
+      </div>
+      <div class="r-tab" onclick="showTab('projects',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Projects
+      </div>
+      <div class="r-tab" onclick="showTab('skills',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Skills
+      </div>
+      <div class="r-tab" onclick="showTab('contact',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact
+      </div>
+    </div>
+  </nav>
+
+  <div class="r-content">
+    <div class="r-left">
+
+      <!-- ABOUT -->
+      <div class="pane active" id="pane-about">
+        <div class="r-stats">About 1 result — Megha Pareek, AI Product Builder</div>
+        <div class="achievement">
+          <div class="achievement-icon">🏆</div>
+          <div class="achievement-text">
+            <strong>Applied AI Challenge Winner — Most Engaging Chatbot</strong>
+            <span>Awarded at Masters' Union for Dandelion · Co-Founded & deployed across 2 schools + 1 NGO · 50+ active students</span>
+          </div>
+        </div>
+        <div class="result">
+          <div class="result-url-row">
+            <div class="result-fav" style="background:#4285f4">M</div>
+            <span class="result-domain">mastersunion.org</span>
+            <span class="result-bc">› students › megha-pareek</span>
+          </div>
+          <div class="result-title">Megha Pareek — AI Product Builder & Data Science Student</div>
+          <div class="result-snip">1st-year Data Science & AI student at Masters' Union + IIT Guwahati shipping AI products to production. CPO-track intern at Grapes Worldwide. Co-Founded an LLM chatbot used by 50+ students. Building things that actually get used.</div>
+          <div class="tag-row">
+            <span class="tag tag-blue">AI Product Builder</span>
+            <span class="tag tag-green">CPO Track Intern</span>
+            <span class="tag tag-red">🏆 Applied AI Winner</span>
+            <span class="tag tag-purple">1st Year · 2025–2029</span>
+            <span class="tag tag-orange">Co-Founder</span>
+          </div>
+        </div>
+        <div class="result">
+          <div class="result-url-row">
+            <div class="result-fav" style="background:#34a853">E</div>
+            <span class="result-domain">mastersunion.org</span>
+            <span class="result-bc">› data-ai-club</span>
+          </div>
+          <div class="result-title">Elected Representative, Data & AI Club — Masters' Union</div>
+          <div class="result-snip">Led 10+ peer-based initiatives, technical discussions, and community engagement events. Class 12: 89% · Class 10: 96%</div>
+        </div>
+      </div>
+
+      <!-- EXPERIENCE -->
+      <div class="pane" id="pane-experience">
+        <div class="r-stats">2 roles · both active · 1 production system live</div>
+
+        <div class="result">
+          <div class="result-url-row">
+            <div class="result-fav" style="background:#e91e8c">G</div>
+            <span class="result-domain">grapesworldwide.com</span>
+            <span class="result-bc">› team › ai-product</span>
+          </div>
+          <div class="result-title">AI Product Builder Intern — CPO Track · Grapes Worldwide <span style="font-size:13px;color:#70757a;font-weight:400">· 2025–Present</span></div>
+          <ul class="rac-list">
+            <li class="rac-item"><span><span class="rac-result">Shipped full-stack platform live to production in 1 internship</span> — manual influencer sourcing was costing the team hours per campaign · built Influence Model 2.0 (FastAPI + Next.js 14 + MongoDB) automating discovery, scoring, Instagram DM outreach, cost analysis & campaign tracking end-to-end</span></li>
+            <li class="rac-item"><span><span class="rac-result">Reduced influencer evaluation to near-zero manual effort</span> — no standardised scoring existed across 100s of profiles · engineered 4-metric scoring engine (Active/Passive/Composite/Grapes Index) using MinMaxScaler normalisation across 5 engagement signals</span></li>
+            <li class="rac-item"><span><span class="rac-result">Cut negotiation turnaround with AI-drafted DMs</span> — team manually wrote outreach for each influencer · integrated GPT-4o-mini; built regex reply parser supporting 6 INR formats, auto-tagging replies as accepted/rejected/negotiated/pending</span></li>
+            <li class="rac-item"><span><span class="rac-result">Scaled scraping to 100s of profiles with &lt;2% failure rate</span> — Instagram rate limits and IP blocks were blocking data collection · built parallel scraper (Apify + Instaloader fallback, ThreadPoolExecutor) with 2FA handling and 40 DMs/day hard cap</span></li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag tag-green">Live in Production</span>
+            <span class="tag tag-blue">FastAPI · Next.js · MongoDB</span>
+            <span class="tag tag-orange">GPT-4o-mini</span>
+            <span class="tag tag-purple">CPO Track</span>
+          </div>
+        </div>
+
+        <div class="result">
+          <div class="result-url-row">
+            <div class="result-fav" style="background:#ff7043">D</div>
+            <span class="result-domain">dandelion.edu</span>
+            <span class="result-bc">› learning-assistant</span>
+          </div>
+          <div class="result-title">Co-Founder & AI Builder · Dandelion Learning Support Chatbot <span style="font-size:13px;color:#70757a;font-weight:400">· 2025–Present</span></div>
+          <ul class="rac-list">
+            <li class="rac-item"><span><span class="rac-result">🏆 Won Most Engaging Chatbot — deployed across 3 institutions, 50+ active students</span> — students in under-resourced schools lacked personalised learning support · built LLM assistant with RAG, sentiment analysis, and dynamic intent routing across 20+ academic scenarios; validated by 3 teachers and 7 psychologists</span></li>
+            <li class="rac-item"><span><span class="rac-result">Enabled voice-first learning for diverse cognitive needs</span> — text-only interfaces excluded students with reading difficulties · integrated STT/TTS pipelines with AI safety guardrails and bias-controlled response filtering</span></li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag tag-red">🏆 Award Winning</span>
+            <span class="tag tag-green">50+ Users · 3 Institutions</span>
+            <span class="tag tag-blue">RAG · NLP · Voice AI</span>
+            <span class="tag tag-purple">AI Safety</span>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-box-head">Simulations</div>
+          <div class="info-row">
+            <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <div class="info-main"><strong>Deloitte Australia — Data Analytics Simulation</strong><span>3 datasets · 5 automated dashboards · ~40% reduction in reporting TAT</span></div>
+          </div>
+          <div class="info-row">
+            <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="#34a853" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <div class="info-main"><strong>Forage Academy — Data Labelling Simulation</strong><span>1,000+ samples annotated · supervised ML pipelines · data integrity & class balance</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECTS -->
+      <div class="pane" id="pane-projects">
+        <div class="r-stats">5 projects · 2 in production · 1 pitched to Google</div>
+
+        <div class="result">
+          <div class="result-url-row">
+            <div class="result-fav" style="background:#1a73e8">T</div>
+            <span class="result-domain">truthcheck.demo</span>
+            <span class="result-bc">› ai-consensus-layer</span>
+          </div>
+          <div class="result-title">TruthCheck — AI Consensus Layer for Google Search</div>
+          <ul class="rac-list">
+            <li class="rac-item"><span><span class="rac-result">Built working demo pitched to a Google GenAI PM in 1st year of college</span> — students manually cross-check 2–3 LLMs to verify answers (validated via 40+ student survey) · built POC surfacing consensus across GPT-4/Gemini/Claude with conflict flags and source-backed trust scores</span></li>
+          </ul>
+          <div class="tag-row"><span class="tag tag-blue">Product Thinking</span><span class="tag tag-green">40+ User Research</span><span class="tag tag-orange">Google Pitch</span></div>
+        </div>
+
+        <div class="result">
+          <div class="result-url-row">
+            <div class="result-fav" style="background:#7c4dff">L</div>
+            <span class="result-domain">luna-chi-ivory.vercel.app</span>
+            <span class="result-bc">› astronomy-learning</span>
+          </div>
+          <div class="result-title"><a href="https://luna-chi-ivory.vercel.app/" target="_blank">LUNAA — Interactive Astronomy Learning Platform</a></div>
+          <ul class="rac-list">
+            <li class="rac-item"><span><span class="rac-result">Shipped live interactive learning platform in TypeScript + Next.js</span> — static astronomy content lacked engagement for self-paced learners · built exploration-driven modules for constellations and sky navigation with progressive visual storytelling</span></li>
+          </ul>
+          <div class="tag-row"><span class="tag tag-purple">TypeScript · Next.js</span><span class="tag tag-green">Live</span><span class="tag tag-orange">Jan 2026</span></div>
+        </div>
+
+        <div class="result">
+          <div class="result-url-row">
+            <div class="result-fav" style="background:#00897b">E</div>
+            <span class="result-domain">github.com/Megha9306</span>
+            <span class="result-bc">› etl-llm-pipeline</span>
+          </div>
+          <div class="result-title">Matrimonial Profile ETL & LLM Extraction Pipeline</div>
+          <ul class="rac-list">
+            <li class="rac-item"><span><span class="rac-result">92–95% field accuracy on 100+ unstructured docs · 70–80% manual time saved</span> — messy unstructured biodata with no standard format · built ETL + LLM extraction pipeline with chunking, schema-based extraction, and data validation</span></li>
+          </ul>
+          <div class="tag-row"><span class="tag tag-green">92–95% Accuracy</span><span class="tag tag-blue">ETL · LLM</span><span class="tag tag-orange">70–80% Time Saved</span></div>
+        </div>
+
+        <div class="result">
+          <div class="result-url-row">
+            <div class="result-fav" style="background:#e53935">F</div>
+            <span class="result-domain">github.com/Megha9306</span>
+            <span class="result-bc">› fake-news-detector</span>
+          </div>
+          <div class="result-title">Fake News Detection — NLP Classifier</div>
+          <ul class="rac-list">
+            <li class="rac-item"><span><span class="rac-result">>90% recall on 10K article dataset</span> — misinformation spreads fast; precision-recall tradeoff is critical · built end-to-end TF-IDF + Logistic Regression classifier with optimised decision threshold</span></li>
+          </ul>
+          <div class="tag-row"><span class="tag tag-red">>90% Recall</span><span class="tag tag-blue">NLP · TF-IDF</span><span class="tag tag-orange">10K Articles</span></div>
+        </div>
+      </div>
+
+      <!-- SKILLS -->
+      <div class="pane" id="pane-skills">
+        <div class="r-stats">Technical skills · constantly expanding</div>
+        <div class="skills-section">
+          <h3>Languages & ML</h3>
+          <div class="skills-grid">
+            <div class="skill-chip"><div class="skill-dot" style="background:#4285f4"></div>Python</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#4285f4"></div>TypeScript</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#4285f4"></div>SQL</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#4285f4"></div>Machine Learning</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#4285f4"></div>Supervised Learning</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#4285f4"></div>Statistics</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#4285f4"></div>Linear Regression</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#4285f4"></div>Logistic Regression</div>
+          </div>
+        </div>
+        <div class="skills-section">
+          <h3>AI & NLP</h3>
+          <div class="skills-grid">
+            <div class="skill-chip"><div class="skill-dot" style="background:#34a853"></div>LLM Systems</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#34a853"></div>Prompt Engineering</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#34a853"></div>RAG</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#34a853"></div>NLP</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#34a853"></div>Text Classification</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#34a853"></div>Sentiment Analysis</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#34a853"></div>AI Guardrails</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#34a853"></div>Speech-to-Text</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#34a853"></div>Text-to-Speech</div>
+          </div>
+        </div>
+        <div class="skills-section">
+          <h3>Stack</h3>
+          <div class="skills-grid">
+            <div class="skill-chip"><div class="skill-dot" style="background:#ea4335"></div>FastAPI</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#ea4335"></div>MongoDB</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#ea4335"></div>Next.js 14</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#ea4335"></div>React</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#ea4335"></div>Tailwind CSS</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#ea4335"></div>Pandas</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#ea4335"></div>Scikit-learn</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#ea4335"></div>Recharts</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#ea4335"></div>Chroma DB</div>
+          </div>
+        </div>
+        <div class="skills-section">
+          <h3>Tools</h3>
+          <div class="skills-grid">
+            <div class="skill-chip"><div class="skill-dot" style="background:#fbbc05"></div>GitHub</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#fbbc05"></div>Claude Code</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#fbbc05"></div>VS Code</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#fbbc05"></div>Tableau</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#fbbc05"></div>Apify</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#fbbc05"></div>Instagrapi</div>
+            <div class="skill-chip"><div class="skill-dot" style="background:#fbbc05"></div>Excel</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="pane" id="pane-contact">
+        <div class="r-stats">Get in touch · open to opportunities</div>
+        <div class="result" style="margin-bottom:20px">
+          <div class="result-title" style="font-size:17px;color:#202124;cursor:default">Megha Pareek</div>
+          <div class="result-snip">1st Year Data Science & AI · Masters' Union + IIT Guwahati · AI Product Builder at Grapes Worldwide · Co-Founder at Dandelion · Open to internships, collaborations, and mentorship conversations.</div>
+        </div>
+        <div class="contact-grid">
+          <a class="contact-card" href="mailto:megha.pareek_ugdsai2029@mastersunion.org">
+            <div class="contact-icon" style="background:#e8f0fe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div><div class="contact-label">Email</div><div class="contact-val">megha.pareek_ugdsai2029@mastersunion.org</div></div>
+          </a>
+          <a class="contact-card" href="https://www.linkedin.com/in/megha-pareek-604282327/" target="_blank">
+            <div class="contact-icon" style="background:#e8f4fd"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0077b5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+            <div><div class="contact-label">LinkedIn</div><div class="contact-val">linkedin.com/in/megha-pareek-604282327</div></div>
+          </a>
+          <a class="contact-card" href="https://github.com/Megha9306" target="_blank">
+            <div class="contact-icon" style="background:#f6f8fa"><svg width="18" height="18" viewBox="0 0 24 24" fill="#202124"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg></div>
+            <div><div class="contact-label">GitHub</div><div class="contact-val">github.com/Megha9306</div></div>
+          </a>
+          <a class="contact-card" href="tel:+919217792006">
+            <div class="contact-icon" style="background:#e6f4ea"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34a853" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <div><div class="contact-label">Phone</div><div class="contact-val">+91 92177 92006</div></div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- KNOWLEDGE PANEL -->
+    <div class="r-right">
+      <div class="kp">
+        <div class="kp-avatar"><img src="megha (2).jpg" alt="Megha Pareek"></div>
+        <div class="kp-name">Megha Pareek</div>
+        <div class="kp-sub">AI Product Builder · Co-Founder · CPO Track Intern</div>
+        <div class="kp-badge">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          Open to Opportunities
+        </div>
+        <div class="kp-divider"></div>
+        <div class="kp-row"><span class="kp-lbl">College</span><span class="kp-val">Masters' Union + IIT Guwahati</span></div>
+        <div class="kp-row"><span class="kp-lbl">Year</span><span class="kp-val">1st Year · 2025–2029</span></div>
+        <div class="kp-row"><span class="kp-lbl">Degree</span><span class="kp-val">B.Sc. Data Science & AI</span></div>
+        <div class="kp-row"><span class="kp-lbl">Internship</span><span class="kp-val">Grapes Worldwide (Current)</span></div>
+        <div class="kp-row"><span class="kp-lbl">Location</span><span class="kp-val">Delhi, India</span></div>
+        <div class="kp-divider"></div>
+        <a class="kp-link" href="https://www.linkedin.com/in/megha-pareek-604282327/" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#0077b5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn
+        </a>
+        <a class="kp-link" href="https://github.com/Megha9306" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#202124"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>GitHub
+        </a>
+        <a class="kp-link" href="https://luna-chi-ivory.vercel.app/" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7c4dff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg>LUNAA
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var homeInput = document.getElementById('homeInput');
+var sceneHome = document.getElementById('scene-home');
+var sceneRes  = document.getElementById('scene-results');
+var QUERY = "Megha Pareek";
+var timers = [];
+
+function wait(fn, ms) { var id = setTimeout(fn, ms); timers.push(id); return id; }
+
+function startDemo() {
+  timers.forEach(function(id){ clearTimeout(id); }); timers = [];
+  homeInput.value = '';
+  wait(function(){ typeQuery(QUERY, function(){ wait(showResults, 400); }); }, 600);
+}
+
+function typeQuery(text, done) {
+  homeInput.focus(); var i = 0;
+  function tick() {
+    if (i < text.length) { homeInput.value += text[i++]; wait(tick, 55 + Math.random() * 25); }
+    else done();
+  }
+  tick();
+}
+
+function showResults() {
+  sceneHome.classList.add('exit');
+  wait(function(){
+    sceneRes.classList.add('active');
+    wait(function(){ sceneHome.style.display = 'none'; }, 600);
+  }, 60);
+}
+
+function resetHome() {
+  sceneHome.style.display = ''; sceneHome.classList.remove('exit');
+  sceneRes.classList.remove('active'); homeInput.value = '';
+  wait(startDemo, 300);
+}
+
+function showTab(name, el) {
+  document.querySelectorAll('.r-tab').forEach(function(t){ t.classList.remove('active'); });
+  document.querySelectorAll('.pane').forEach(function(p){ p.classList.remove('active'); });
+  el.classList.add('active');
+  document.getElementById('pane-' + name).classList.add('active');
+}
+
+function toggleDark() {
+  var isDark = document.body.classList.toggle('dark');
+  localStorage.setItem('darkMode', isDark ? '1' : '0');
+  document.getElementById('iconMoon').style.display = isDark ? 'none' : '';
+  document.getElementById('iconSun').style.display = isDark ? '' : 'none';
+}
+
+window.onload = function(){
+  startDemo();
+  if (localStorage.getItem('darkMode') === '1') {
+    document.body.classList.add('dark');
+    document.getElementById('iconMoon').style.display = 'none';
+    document.getElementById('iconSun').style.display = '';
+  }
+};
+</script>
+</body>
+</html>
